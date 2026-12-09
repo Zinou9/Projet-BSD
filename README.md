@@ -64,10 +64,7 @@ py -3.10 CryptoBox.py rsa casser "10165 7581 20602 111 20602 6534 20181 18475" -
 ### SHA-256 (TP 3)
 
 ```
-py -3.10 CryptoBox.py sha texte abc
-py -3.10 CryptoBox.py sha fichier monfichier.txt
-py -3.10 CryptoBox.py sha comparer fichier1.txt fichier2.txt
-py -3.10 CryptoBox.py sha brute EMPREINTE
+py -3.10 CryptoBox.py sha brute e4b0515c6c892bfdf42abde18cf2880906f9f748379163192033161798cc59df
 ```
 
 - `texte` / `fichier` : affiche l'empreinte SHA-256.
