@@ -2,7 +2,7 @@
 
 Outil en Python (terminal) pour chiffrer et déchiffrer des messages, sans bibliothèque de cryptographie.
 
-Binôme : NOM Prénom 1 - NOM Prénom 2
+Binôme : BOUDA Mohamed - MATAR Matar
 
 ## Contenu
 
