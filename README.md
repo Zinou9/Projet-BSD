@@ -123,10 +123,6 @@ Fonctions : `sha256_texte`, `sha256_fichier`, `fichiers_identiques`, `sha256_bru
 - `tests()` : vérifie tous les exemples des énoncés.
 - `main()` : interface en ligne de commande (`argparse`).
 
-## Captures d'écran
-
-Ajouter ici les captures de : `test`, `vigenere casser`, `rsa dechiffrer`, `rsa casser`, `sha brute`.
-
 ## Limites
 
 - Le casseur suppose un texte en français assez long.
