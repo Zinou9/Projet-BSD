@@ -54,7 +54,7 @@ py -3.10 CryptoBox.py vigenere brute -f texte.txt
 py -3.10 CryptoBox.py rsa cles -p 5 -q 11 -e 3
 py -3.10 CryptoBox.py rsa chiffrer BSD -n 55 -e 3
 py -3.10 CryptoBox.py rsa dechiffrer "1 2 27" -n 55 -d 27
-py -3.10 CryptoBox.py rsa casser "NOMBRES CHIFFRES" -n N -e E
+py -3.10 CryptoBox.py rsa casser "10165 7581 20602 111 20602 6534 20181 18475" -n 21311 -e 17
 ```
 
 - `cles` : calcule n, phi et d à partir de p, q et e.
