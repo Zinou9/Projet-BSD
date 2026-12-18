@@ -195,6 +195,81 @@ Erreur : [Errno 2] No such file or directory: 'absent.txt'
 
 Les clés invalides (clé de substitution incomplète, e non valide pour phi, etc.) sont gérées de la même façon.
 
+## Enquête : « L'interro a fuité » (Team 29)
+
+### Lancer le programme
+
+```
+py -3.10 -m pip install opencv-python
+py -3.10 enquete.py
+```
+
+Le dossier `Empreinte` contient la trace (`clé USB.png`) et les empreintes des suspects (`clé NOM.png`). `enquete.py` doit être à côté de `CryptoBox.py`.
+
+### Méthode
+
+1. Pour chaque suspect, on calcule le score de ressemblance avec la trace (fonction `score` de l'énoncé : on redimensionne, on fait tourner la trace de -60° à +60° par pas de 3°, puis `matchTemplate` compare le centre de la trace à l'empreinte ; on garde le meilleur score).
+2. **Seuil : 0,60.** Au-dessus, l'empreinte est celle du coupable. En dessous, ce n'est pas elle.
+3. Si un suspect dépasse 0,60, sa clé est la clé de Vigenère : le programme déchiffre le message avec notre module `vigenere_dechiffrer` et affiche le mot qui suit « LE CODE EST ».
+4. Si personne ne dépasse 0,60, la réponse est `INCONNU`.
+
+Les images en double sont ignorées. Le programme lit les images avec `numpy` et `cv2.imdecode`, car `cv2.imread` ne sait pas ouvrir un fichier dont le nom contient un accent (`clé`) sous Windows.
+
+### Test du programme
+
+Pour vérifier le cas « coupable trouvé », nous avons fabriqué une fausse trace (empreinte LILAS tournée de 24° et floutée) et un message chiffré avec la clé LILAS. Le programme donne à LILAS un score d'environ 0,96, les autres restent entre 0,20 et 0,32, et le message est bien déchiffré.
+
+### Tableau des scores
+
+Scores obtenus avec la trace de la team 29, pour les 35 empreintes comparées (du plus haut au plus bas) :
+
+| Rang | Suspect | Score |
+|---|---|---|
+| 1 | MYRTILLE | 0,4643 |
+| 2 | CANNELLE | 0,4262 |
+| 3 | PECHER | 0,4254 |
+| 4 | OLIVIER | 0,4114 |
+| 5 | MENTHE | 0,4041 |
+| 6 | NOISETTE | 0,3932 |
+| 7 | AMANDE | 0,3901 |
+| 8 | VANILLE | 0,3761 |
+| 9 | ORANGER | 0,3658 |
+| 10 | LAVANDE | 0,3474 |
+| 11 | LILAS (nous) | 0,3416 |
+| 12 | ANIS | 0,3334 |
+| 13 | JASMIN | 0,3288 |
+| 14 | MUSCADE | 0,3251 |
+| 15 | TAMARIN | 0,3243 |
+| 16 | PIMENT | 0,3095 |
+| 17 | ERABLE | 0,3036 |
+| 18 | ORCHIDEE | 0,3014 |
+| 19 | SAPIN | 0,3014 |
+| 20 | SEQUOIA | 0,2977 |
+| 21 | POIVRIER | 0,2972 |
+| 22 | CERISIER | 0,2953 |
+| 23 | NOYER | 0,2925 |
+| 24 | SAFRAN | 0,2924 |
+| 25 | CORIANDRE | 0,2742 |
+| 26 | FIGUIER | 0,2735 |
+| 27 | MELEZE | 0,2721 |
+| 28 | BOULEAU | 0,2710 |
+| 29 | BASILIC | 0,2672 |
+| 30 | CUMIN | 0,2671 |
+| 31 | PEUPLIER | 0,2568 |
+| 32 | ACACIA | 0,2441 |
+| 33 | ROMARIN | 0,2261 |
+| 34 | GINGEMBRE | 0,2237 |
+| 35 | GLYCINE | 0,1719 |
+
+Seuil utilisé : **0,60**. Aucun suspect ne le dépasse : le meilleur score est 0,4643 (MYRTILLE).
+
+### Le piège rencontré
+
+**Faux doigt.** Aucune des 35 empreintes ne dépasse 0,60 : le meilleur score est 0,46 (MYRTILLE), puis 0,43 (CANNELLE) et 0,43 (PECHER). Une vraie correspondance donne un score bien plus élevé (environ 0,96 dans notre test), donc ces valeurs sont des ressemblances partielles : la trace (une boucle tournée, floue et avec des trous) ressemble un peu à plusieurs empreintes à spirale, mais elle ne correspond à aucune.
+
+Pour vérifier, nous avons aussi déchiffré le message avec les clés des 35 suspects : aucune ne donne un texte français se terminant par « LE CODE EST ». Ce résultat confirme que le coupable n'est pas dans la promo comparée. La réponse est donc `INCONNU`.
+
+Les empreintes MYRTILLE et CANNELLE auraient pu passer pour un **faux jumeau** (très ressemblante mais avec un score plus bas que le vrai coupable). Mais sans score au-dessus du seuil, il n'y a pas de vrai coupable à départager.
 
 ## Limites
 
