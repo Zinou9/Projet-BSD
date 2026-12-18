@@ -64,10 +64,38 @@ py -3.10 CryptoBox.py rsa casser "10165 7581 20602 111 20602 6534 20181 18475" -
 ### SHA-256 (TP 3)
 
 ```
+py -3.10 CryptoBox.py sha texte abc
+py -3.10 CryptoBox.py sha texte BSD
+py -3.10 CryptoBox.py sha fichier a.txt
+py -3.10 CryptoBox.py sha comparer a.txt b.txt
 py -3.10 CryptoBox.py sha brute e4b0515c6c892bfdf42abde18cf2880906f9f748379163192033161798cc59df
 ```
 
+- `texte` / `fichier` : affiche l'empreinte SHA-256.
+- `comparer` : indique si deux fichiers sont identiques ou modifiés.
 - `brute` : retrouve un mot de passe de 4 lettres majuscules à partir de son empreinte.
+
+#### Tests SHA-256
+
+Empreintes de référence (vérifiées par `py -3.10 CryptoBox.py test`) :
+
+| Texte | Empreinte SHA-256 |
+|---|---|
+| `abc` | `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad` |
+| texte vide | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `BSD` | `49d9777da612e1f4e9269fa9f93ea324a66f9dcc7722ad812de124ef3f266d93` |
+
+Test de la comparaison de fichiers (PowerShell) :
+
+```
+echo "bonjour" > a.txt
+echo "bonjour" > b.txt
+echo "bonsoir" > c.txt
+py -3.10 CryptoBox.py sha comparer a.txt b.txt
+py -3.10 CryptoBox.py sha comparer a.txt c.txt
+```
+
+Résultat attendu : `IDENTIQUES` pour `a.txt` / `b.txt`, puis `DIFFERENTS (modifié)` pour `a.txt` / `c.txt`.
 
 ## Comment ça marche
 
@@ -117,6 +145,56 @@ Fonctions : `sha256_texte`, `sha256_fichier`, `fichiers_identiques`, `sha256_bru
 - Un groupe de fonctions par algorithme.
 - `tests()` : vérifie tous les exemples des énoncés.
 - `main()` : interface en ligne de commande (`argparse`).
+
+## Théorie
+
+### RSA : clé publique, clé privée
+
+RSA est un chiffrement **asymétrique** : on utilise deux clés différentes.
+
+- **Clé publique (n, e)** : tout le monde peut la connaître. Elle sert à **chiffrer**.
+- **Clé privée (n, d)** : elle reste secrète. Elle sert à **déchiffrer**.
+
+On part de deux nombres premiers p et q. On calcule `n = p x q` et `phi = (p - 1) x (q - 1)`. On choisit e premier avec phi, puis d tel que `(e x d) mod phi = 1`. Chiffrer : `c = m^e mod n`. Déchiffrer : `m = c^d mod n`, car e et d sont inverses l'un de l'autre modulo phi.
+
+Exemple du TP : p = 5, q = 11, e = 3 donnent n = 55, phi = 40 et d = 27. Le message 9 est chiffré en 14, et 14 est déchiffré en 9.
+
+Avantage par rapport à César ou Vigenère : il n'y a pas de secret à échanger à l'avance. Quelqu'un peut chiffrer pour nous avec notre clé publique, et seul celui qui a d peut lire.
+
+### Pourquoi RSA est sûr (et pourquoi notre version jouet ne l'est pas)
+
+La sécurité repose sur un problème difficile : **factoriser n**. Connaître n et e ne suffit pas pour trouver d : il faut connaître phi, donc p et q. Multiplier deux grands premiers est facile, mais retrouver p et q à partir de n = p x q est extrêmement long quand n est grand. Avec un vrai RSA, n fait 2048 bits ou plus (environ 600 chiffres), et aucun ordinateur actuel ne le factorise en temps raisonnable.
+
+Dans notre TP, n est minuscule (par exemple 21311 = 101 x 211). La commande `rsa casser` retrouve p en essayant les diviseurs 2, 3, 4... en une fraction de seconde, puis calcule phi et d. C'est exactement l'attaque du challenge « casse RSA ». De plus, chiffrer chaque lettre séparément donne seulement 26 valeurs possibles : on pourrait aussi tout chiffrer avec la clé publique et comparer. Notre RSA sert donc à comprendre le principe, pas à protéger un secret.
+
+### SHA-256 : fonction de hachage
+
+SHA-256 transforme n'importe quel texte ou fichier en une **empreinte** de 256 bits (64 caractères hexadécimaux), toujours de la même taille.
+
+- **Déterministe** : le même texte donne toujours la même empreinte.
+- **Sens unique** : à partir de l'empreinte, on ne peut pas retrouver le texte. Il n'existe pas de fonction inverse. La seule méthode est d'essayer des textes jusqu'à tomber sur la bonne empreinte, c'est ce que fait `sha brute` pour un mot de passe de 4 lettres (26^4 = 456 976 essais, quasi instantané). Pour un mot de passe long, ce nombre devient énorme.
+- **Effet avalanche** : changer un tout petit détail du texte change complètement l'empreinte. Exemple avec notre outil :
+
+| Texte | Empreinte SHA-256 |
+|---|---|
+| `BSD` | `49d9777da612e1f4e9269fa9f93ea324a66f9dcc7722ad812de124ef3f266d93` |
+| `BSE` | `a44616f05ef4f6545d49ed023eb3c9a3fc4638ddab9c070de94ff615805da786` |
+
+Une seule lettre change (D devient E), et 140 bits sur 256 sont différents (environ la moitié). Il est donc impossible de deviner qu'un texte est « proche » d'un autre à partir des empreintes.
+
+Utilité : vérifier l'**intégrité** d'un fichier (si un seul octet change, l'empreinte change : c'est la commande `sha comparer`) et stocker des mots de passe sans les garder en clair.
+
+### Gestion des erreurs
+
+Si un fichier n'existe pas, l'outil n'affiche pas de plantage mais un message clair :
+
+```
+py -3.10 CryptoBox.py sha fichier absent.txt
+Erreur : [Errno 2] No such file or directory: 'absent.txt'
+```
+
+Les clés invalides (clé de substitution incomplète, e non valide pour phi, etc.) sont gérées de la même façon.
+
 
 ## Limites
 
