@@ -221,7 +221,7 @@ Pour vérifier le cas « coupable trouvé », nous avons fabriqué une fausse tr
 
 ### Tableau des scores
 
-Scores obtenus avec la trace de la team 29, pour les 35 empreintes comparées (du plus haut au plus bas) :
+Scores obtenus avec la trace de la team 29, pour les 49 empreintes comparées (du plus haut au plus bas) :
 
 | Rang | Suspect | Score |
 |---|---|---|
@@ -234,42 +234,64 @@ Scores obtenus avec la trace de la team 29, pour les 35 empreintes comparées (d
 | 7 | AMANDE | 0,3901 |
 | 8 | VANILLE | 0,3761 |
 | 9 | ORANGER | 0,3658 |
-| 10 | LAVANDE | 0,3474 |
-| 11 | LILAS (nous) | 0,3416 |
-| 12 | ANIS | 0,3334 |
-| 13 | JASMIN | 0,3288 |
-| 14 | MUSCADE | 0,3251 |
-| 15 | TAMARIN | 0,3243 |
-| 16 | PIMENT | 0,3095 |
-| 17 | ERABLE | 0,3036 |
-| 18 | ORCHIDEE | 0,3014 |
-| 19 | SAPIN | 0,3014 |
-| 20 | SEQUOIA | 0,2977 |
-| 21 | POIVRIER | 0,2972 |
-| 22 | CERISIER | 0,2953 |
-| 23 | NOYER | 0,2925 |
-| 24 | SAFRAN | 0,2924 |
-| 25 | CORIANDRE | 0,2742 |
-| 26 | FIGUIER | 0,2735 |
-| 27 | MELEZE | 0,2721 |
-| 28 | BOULEAU | 0,2710 |
-| 29 | BASILIC | 0,2672 |
-| 30 | CUMIN | 0,2671 |
-| 31 | PEUPLIER | 0,2568 |
-| 32 | ACACIA | 0,2441 |
-| 33 | ROMARIN | 0,2261 |
-| 34 | GINGEMBRE | 0,2237 |
-| 35 | GLYCINE | 0,1719 |
+| 10 | PLATANE | 0,3501 |
+| 11 | LAVANDE | 0,3474 |
+| 12 | COTON | 0,3465 |
+| 13 | EBENE | 0,3419 |
+| 14 | LILAS (nous) | 0,3416 |
+| 15 | ANIS | 0,3334 |
+| 16 | JASMIN | 0,3288 |
+| 17 | MUSCADE | 0,3251 |
+| 18 | TAMARIN | 0,3243 |
+| 19 | PIMENT | 0,3095 |
+| 20 | PIVOINE | 0,3093 |
+| 21 | ERABLE | 0,3036 |
+| 22 | ORCHIDEE | 0,3014 |
+| 23 | SAPIN | 0,3014 |
+| 24 | SEQUOIA | 0,2977 |
+| 25 | POIVRIER | 0,2972 |
+| 26 | CERISIER | 0,2953 |
+| 27 | CHENE | 0,2927 |
+| 28 | NOYER | 0,2925 |
+| 29 | SAFRAN | 0,2924 |
+| 30 | MIMOSA | 0,2879 |
+| 31 | CITRON | 0,2840 |
+| 32 | FUSAIN | 0,2818 |
+| 33 | CORIANDRE | 0,2742 |
+| 34 | FIGUIER | 0,2735 |
+| 35 | MELEZE | 0,2721 |
+| 36 | BOULEAU | 0,2710 |
+| 37 | FRAMBOISE | 0,2706 |
+| 38 | HETRE | 0,2704 |
+| 39 | BASILIC | 0,2672 |
+| 40 | CUMIN | 0,2671 |
+| 41 | TILLEUL | 0,2632 |
+| 42 | PEUPLIER | 0,2568 |
+| 43 | TULIPE | 0,2551 |
+| 44 | ACACIA | 0,2441 |
+| 45 | BAMBOU | 0,2425 |
+| 46 | ROMARIN | 0,2326 |
+| 47 | CYPRES | 0,2242 |
+| 48 | GINGEMBRE | 0,2237 |
+| 49 | GLYCINE | 0,1719 |
 
 Seuil utilisé : **0,60**. Aucun suspect ne le dépasse : le meilleur score est 0,4643 (MYRTILLE).
 
 ### Le piège rencontré
 
-**Faux doigt.** Aucune des 35 empreintes ne dépasse 0,60 : le meilleur score est 0,46 (MYRTILLE), puis 0,43 (CANNELLE) et 0,43 (PECHER). Une vraie correspondance donne un score bien plus élevé (environ 0,96 dans notre test), donc ces valeurs sont des ressemblances partielles : la trace (une boucle tournée, floue et avec des trous) ressemble un peu à plusieurs empreintes à spirale, mais elle ne correspond à aucune.
+**Faux doigt.** Aucune des 49 empreintes ne dépasse 0,60 : le meilleur score est 0,46 (MYRTILLE), puis 0,43 (CANNELLE) et 0,43 (PECHER). Une vraie correspondance donne un score bien plus élevé (environ 0,96 dans notre test), donc ces valeurs sont des ressemblances partielles : la trace (une boucle tournée, floue et avec des trous) ressemble un peu à plusieurs empreintes à spirale, mais elle ne correspond à aucune.
 
-Pour vérifier, nous avons aussi déchiffré le message avec les clés des 35 suspects : aucune ne donne un texte français se terminant par « LE CODE EST ». Ce résultat confirme que le coupable n'est pas dans la promo comparée. La réponse est donc `INCONNU`.
+Pour vérifier, nous avons aussi déchiffré le message avec les clés des 49 suspects : aucune ne donne un texte français se terminant par « LE CODE EST ». Ce résultat confirme que le coupable n'est pas dans la promo comparée. La réponse est donc `INCONNU`.
 
 Les empreintes MYRTILLE et CANNELLE auraient pu passer pour un **faux jumeau** (très ressemblante mais avec un score plus bas que le vrai coupable). Mais sans score au-dessus du seuil, il n'y a pas de vrai coupable à départager.
+
+### Bonus : empreinte annotée
+
+*(À ajouter seulement si un coupable est trouvé : image de son empreinte avec un cadre indiquant où la trace a été prise.)*
+
+## Captures d'écran
+
+Ajouter ici les captures de : `test`, `vigenere casser`, `rsa dechiffrer`, `rsa casser`, `sha brute`.
 
 ## Limites
 
