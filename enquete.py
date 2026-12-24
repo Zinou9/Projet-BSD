@@ -5,6 +5,7 @@ Le dossier (par défaut : Empreinte) contient la trace (clé USB) et les emprein
 """
 import glob
 import os
+import re
 import sys
 import unicodedata
 
@@ -44,9 +45,11 @@ def score(trace, empreinte):
 
 
 def nom_de(chemin):
-    """'clé USB.png', 'clé_LILAS.png', 'Clé_MELEZE_1.png' -> 'USB', 'LILAS', 'MELEZE_1'."""
+    """Nom du suspect, avec ou sans préfixe « clé » :
+    'clé USB.png' -> 'USB', 'Clé_MELEZE_1.png' -> 'MELEZE_1', 'MYRTILLE.png' -> 'MYRTILLE'."""
     nom = unicodedata.normalize("NFC", os.path.splitext(os.path.basename(chemin))[0])
-    return nom[3:].lstrip(" _-").upper()
+    nom = re.sub(r"^cl[eé][\s_-]+", "", nom, flags=re.IGNORECASE)
+    return nom.strip(" _-").upper()
 
 
 def main():
